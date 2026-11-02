@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { deleteProduct, setEditValue } from "../features/inventorySlice";
 
@@ -7,8 +7,40 @@ const List = () => {
 
     const dispatch = useDispatch();
 
+
+    const [query, setQuery] = useState({
+
+        Search: "",
+        option: ""
+
+    })
+
+    const handleChange = (field, e) => {
+        setQuery((prev) => {
+            return {
+                ...prev,
+                [field]: e.target.value,
+            };
+
+        });
+    };
+
+
+    console.log(query);
     return (
         <>
+
+            <input type="text" value={query.Search} onChange={(e) => handleChange("Search", e)} placeholder="enter products name" />
+
+            <select name="" id="" value={query.option} onChange={(e) => handleChange("option", e)} >
+                <option value="Ascending" selected>Ascending</option>
+                <option value="Descending">Descending</option>
+                <option value="Price Ascending">Price Ascending</option>
+                <option value="Price Descending">Price Descending</option>
+                <option value="Quantity Ascending">Quantity Ascending</option>
+                <option value="Quantity Descending">Quantity Descending</option>
+            </select>
+
             <table border={2}>
                 <thead>
                     <tr>
