@@ -10,11 +10,14 @@ import {
 import Add from "./components/Add";
 import Counter from "./components/Counter";
 import List from "./components/List";
+import InventoryStats from "./components/InventoryStats";
 
 const App = () => {
   return (
     <>
       {/* <Counter /> */}
+
+      <InventoryStats />
 
       <Add /><br /><br />
       <List />
