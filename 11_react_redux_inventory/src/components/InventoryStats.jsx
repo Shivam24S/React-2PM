@@ -1,35 +1,33 @@
-import React from 'react'
-import { useSelector } from 'react-redux'
-
-
+import React from 'react';
+import { useSelector } from 'react-redux';
+import { calculateInventoryStats, formatCurrency, formatNumber } from '../utils/calculations';
 
 const InventoryStats = () => {
+  const products = useSelector((state) => state.inventory.products);
+  const stats = calculateInventoryStats(products);
 
-    const product = useSelector((state)=>state.inventory.products)
-    console.log("product",product);
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
+      <div className="stat-card">
+        <span className="stat-label">Total Products</span>
+        <div className="stat-value">{formatNumber(stats.totalProducts)}</div>
+      </div>
+      <div className="stat-card">
+        <span className="stat-label">Total Stock</span>
+        <div className="stat-value">{formatNumber(stats.totalStock)}</div>
+      </div>
+      <div className="stat-card">
+        <span className="stat-label">Total Valuation</span>
+        <div className="stat-value">{formatCurrency(stats.totalInventoryValue)}</div>
+      </div>
+      <div className="stat-card">
+        <span className="stat-label">Low Stock Items</span>
+        <div className="stat-value" style={{ color: stats.lowStockCount > 0 ? 'var(--warning)' : 'inherit' }}>
+          {formatNumber(stats.lowStockCount)}
+        </div>
+      </div>
+    </div>
+  );
+};
 
-    const Valuation =product.reduce((acc,curr)=>{
-        return(acc+=curr.price * curr.qty)
-    },0)
-    console.log("valuation",Valuation)
-
-    const highStock = product.filter((p)=>p.qty >10).length
-
-    const LowStock = product.filter((p)=>p.qty <= 10).length
-    
-    return (
-        <>
-
-        <h1>Total products:-{product.length}</h1>
-
-        <h1>Total Valuation :-{Valuation}</h1>
-
-        <h1>High Stocks Products:-{highStock}</h1>
-
-        <h1>Low Stocks :- {LowStock}</h1>
-
-        </>
-    )
-}
-
-export default InventoryStats
+export default InventoryStats;

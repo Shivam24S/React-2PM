@@ -1,0 +1,6 @@
+/* Core Stylesheets */
+@import './styles/variables.css';
+@import './styles/global.css';
+@import './styles/dashboard.css';
+@import './styles/inventory.css';
+@import './styles/responsive.css';
