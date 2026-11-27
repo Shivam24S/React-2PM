@@ -1,8 +1,9 @@
+import Auth from "./components/Auth"
 
 
 const App = () => {
   return (
-    <h1>app</h1>
+    <Auth/>
   )
 }
 
