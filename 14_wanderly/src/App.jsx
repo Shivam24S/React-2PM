@@ -4,6 +4,7 @@ import { RouterProvider } from "react-router-dom";
 import MainLayout from "./routes/MainLayout";
 import CarouselComponent from "./components/pages/Home";
 import Trips from "./components/pages/Trips";
+import TripDetails from "./components/pages/TripDetails";
 
 const App = () => {
   const router = createBrowserRouter([
@@ -18,6 +19,10 @@ const App = () => {
         {
           path: "trips",
           element: <Trips />
+        },
+        {
+          path: "trips/:id",
+          element: <TripDetails />
         }
       ],
     },
