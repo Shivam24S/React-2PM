@@ -17,6 +17,9 @@ function NavbarComponents() {
             <Nav.Link as={NavLink} to="/trips">
               Trips
             </Nav.Link>
+              <Nav.Link as={NavLink} to="/auth">
+              login
+            </Nav.Link>
           </Nav>
         </Navbar.Collapse>
       </Container>
