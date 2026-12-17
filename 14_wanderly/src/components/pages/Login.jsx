@@ -8,13 +8,21 @@ import {
   Form,
   Button,
 } from "react-bootstrap";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup } from "firebase/auth";
+import { firebaseAuth, googleAuthProvider } from "../../fireBase/fireBase";
+import { useNavigate } from "react-router-dom";
+
+
 
 const Login = () => {
+  const navigate = useNavigate();
   const [login, setLogin] = useState(true);
   const [input, setInput] = useState({
     email: "",
     password: "",
   });
+
+  const [user, setUser] = useState("");
 
   const handleChange = (field, e) => {
     setInput((prev) => {
@@ -25,12 +33,40 @@ const Login = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (login) {
+      const result = await signInWithEmailAndPassword(
+        firebaseAuth,
+        input.email,
+        input.password
+      )
+      console.log("login", result);
+      setUser(result.user.email);
+    } else {
+      const result = await createUserWithEmailAndPassword(
+        firebaseAuth,
+        input.email,
+        input.password
+      )
+      console.log("sign up", result);
+      setUser(result.user.email);
+      navigate("/trips")
+    }
 
     console.log("inputs", input);
   };
 
+  const handleGoogle = async () => {
+    const result = await signInWithPopup(
+      firebaseAuth,
+      googleAuthProvider
+    )
+    console.log("login google", result);
+    setUser(result.user.email);
+    navigate("/trips")
+  }
   return (
     <>
       <Container className="d-flex justify-content-center align-items-center min-vh-100">
@@ -82,7 +118,7 @@ const Login = () => {
                 <br />
                 <br />
 
-                <Button variant="outline-info">continue with google</Button>
+                <Button variant="outline-info" onClick={handleGoogle}>continue with google</Button>
               </form>
             </Card>
           </Col>

@@ -123,7 +123,7 @@ const TripDetails = () => {
               <h5 className="mb-3">{trip.duration}</h5>
 
               <div className="d-grid gap-2">
-                <Button variant="outline-success">Book now</Button>
+                <Button variant="outline-success" onClick={()=>navigate(`/booking/${id}`)}>Book now</Button>
                 <Button variant="outline-secondary">Inquiry now </Button>
               </div>
             </Card>
