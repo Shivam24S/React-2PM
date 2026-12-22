@@ -1,5 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
+import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FB_API_KEY,
@@ -16,5 +17,7 @@ const app = initializeApp(firebaseConfig);
 export const firebaseAuth = getAuth(app);
 
 export const googleAuthProvider = new GoogleAuthProvider();
+
+export const db = getFirestore(app);
 
 export default app;
