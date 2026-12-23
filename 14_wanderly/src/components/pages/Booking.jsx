@@ -1,6 +1,6 @@
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { trips } from "../../data/trip";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import {
   Container,
   Row,
@@ -13,16 +13,19 @@ import {
   Button,
 } from "react-bootstrap";
 import { authContext } from "../../context/AuthContext";
-import { addDoc, collection } from "firebase/firestore";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { db } from "../../fireBase/fireBase";
 
 const Booking = () => {
   const { user } = useContext(authContext);
 
+  console.log("user id", user.uid)
+
   const { id } = useParams();
   const trip = trips.find((t) => t.id === Number(id));
 
   const [booking, setBooking] = useState({
+    userId: user.uid,
     name: user.displayName,
     email: user.email,
     members: 1,
@@ -30,7 +33,12 @@ const Booking = () => {
     date: "",
     total: trip.price,
     description: "",
+    tripId: trip.id,
+    createdAt: serverTimestamp()
   });
+
+
+  const navigate = useNavigate()
 
   useEffect(() => {
     setBooking((prev) => {
@@ -55,6 +63,12 @@ const Booking = () => {
 
     try {
       await addDoc(collection(db, "bookings"), booking);
+
+      alert("trip booked successfully")
+
+      navigate("/trips")
+
+
     } catch (error) {
       console.log(error.message);
     }
