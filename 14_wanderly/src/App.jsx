@@ -1,64 +1,64 @@
-import { createBrowserRouter } from "react-router-dom";
-
-import { RouterProvider } from "react-router-dom";
-
 import { lazy, Suspense } from "react";
-import MyBookings from "./components/pages/MyBookings";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import LoadingPage from "./components/ui/LoadingPage";
+import ErrorPage from "./components/ui/ErrorPage";
+import MainLayout from "./routes/MainLayout";
+import ProtectedRoute from "./routes/ProtectedRoute";
 
-const MainLayout = lazy(() => import("./routes/MainLayout"));
+const Home = lazy(() => import("./components/pages/Home"));
 const Trips = lazy(() => import("./components/pages/Trips"));
-const CarouselComponent = lazy(() => import("./components/pages/Home"));
 const TripDetails = lazy(() => import("./components/pages/TripDetails"));
 const Login = lazy(() => import("./components/pages/Login"));
-const ErrorPage = lazy(() => import("./components/ui/ErrorPage"));
 const Booking = lazy(() => import("./components/pages/Booking"));
-const LoadingPage = lazy(() => import("./components/ui/LoadingPage"));
-const ProtectedRoute = lazy(() => import("./routes/ProtectedRoute"));
+const MyBookings = lazy(() => import("./components/pages/MyBookings"));
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <MainLayout />,
+    errorElement: <ErrorPage />,
+    children: [
+      {
+        index: true,
+        element: <Home />,
+      },
+      {
+        path: "trips",
+        element: <Trips />,
+      },
+      {
+        path: "trips/:id",
+        element: <TripDetails />,
+      },
+      {
+        path: "auth",
+        element: <Login />,
+      },
+      {
+        element: <ProtectedRoute />,
+        children: [
+          {
+            path: "booking/:id",
+            element: <Booking />,
+          },
+          {
+            path: "myBookings",
+            element: <MyBookings />,
+          },
+        ],
+      },
+      {
+        path: "*",
+        element: <ErrorPage notFound />,
+      },
+    ],
+  },
+]);
 
 const App = () => {
-  const router = createBrowserRouter([
-    {
-      path: "/",
-      element: <MainLayout />,
-      errorElement: <ErrorPage />,
-      children: [
-        {
-          index: true,
-          element: <CarouselComponent />,
-        },
-        {
-          path: "trips",
-          element: <Trips />,
-        },
-        {
-          path: "trips/:id",
-          element: <TripDetails />,
-        },
-        {
-          path: "auth",
-          element: <Login />,
-        },
-
-        {
-          element: <ProtectedRoute />,
-          children: [
-            {
-              path: "booking/:id",
-              element: <Booking />,
-            },
-            {
-              path: "myBookings",
-              element: <MyBookings />
-            }
-          ],
-        },
-      ],
-    },
-  ]);
-
   return (
     <Suspense fallback={<LoadingPage />}>
-      <RouterProvider router={router}></RouterProvider>;
+      <RouterProvider router={router} />
     </Suspense>
   );
 };

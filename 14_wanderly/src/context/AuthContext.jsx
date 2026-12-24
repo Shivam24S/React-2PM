@@ -1,16 +1,10 @@
-import { createContext, useEffect, useState } from "react";
-
+import { useEffect, useMemo, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { firebaseAuth } from "../fireBase/fireBase";
-
-export const authContext = createContext({
-  user: null,
-  loading: true,
-});
+import { authContext } from "./useAuth";
 
 const AuthContextProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -22,13 +16,13 @@ const AuthContextProvider = ({ children }) => {
     return () => unsubscribe();
   }, []);
 
-  const value = {
-    user,
-    loading,
-  };
-
-
-  console.log("auth user", user)
+  const value = useMemo(
+    () => ({
+      user,
+      loading,
+    }),
+    [user, loading],
+  );
 
   return (
     <authContext.Provider value={value}>
